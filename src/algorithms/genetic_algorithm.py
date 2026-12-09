@@ -101,3 +101,69 @@ def solve_fixed_k(
 
         population = next_population
 
+
+def solve_minimum_colors(
+    num_vertices: int,
+    edges: list[tuple[int, int]],
+    *,
+    population_size: int = 40,
+    max_generations: int = 100,
+    mutation_rate: float = 0.1,
+    seed: int | None = None,
+) -> dict:
+    
+    start = perf_counter()
+
+    if not validate_graph(range(num_vertices), edges):
+        raise ValueError("Enter a valid graph with vertices numbered from 0.")
+    if max_generations < 0:
+        raise ValueError("Generation limit must be zero or higher.")
+    if population_size < 3:
+        raise ValueError("Population size must be at least 3.")
+    if not 0 <= mutation_rate <= 1:
+        raise ValueError("Mutation rate must be between 0 and 1.")
+
+    # Give each vertex the first colour its already-coloured neighbours allow.
+    neighbours = [[] for _ in range(num_vertices)]
+    for u, v in edges:
+        neighbours[u].append(v)
+        neighbours[v].append(u)
+
+    best_coloring = [-1] * num_vertices
+    for vertex, adjacent in enumerate(neighbours):
+        used = {best_coloring[other] for other in adjacent}
+        color = 0
+        while color in used:
+            color += 1
+        best_coloring[vertex] = color
+
+    colors_used = len(set(best_coloring))
+    lower_bound = 2 if edges else 1
+    total_generations = 0
+
+    while colors_used > lower_bound:
+        trial = solve_fixed_k(
+            num_vertices,
+            edges,
+            colors_used - 1,
+            population_size=population_size,
+            max_generations=max_generations,
+            mutation_rate=mutation_rate,
+            seed=seed,
+        )
+        total_generations += trial["generations"]
+
+        if trial["conflicts"] > 0:
+            break
+
+        best_coloring = trial["coloring"]
+        colors_used = trial["colors_used"]
+
+    return {
+        "coloring": best_coloring,
+        "colors_used": colors_used,
+        "conflicts": 0,
+        "generations": total_generations,
+        "runtime_seconds": perf_counter() - start,
+        "status": "proven_minimum" if colors_used == lower_bound else "best_found",
+    }

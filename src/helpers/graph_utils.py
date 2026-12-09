@@ -26,7 +26,7 @@ def validate_graph(vertices , edges):
 
 def is_valid_coloring(coloring , edges):
     for u , v in edges :
-        if u >= len(coloring) or v >= len(coloring):
+        if not (0 <= u < len(coloring) and 0 <= v < len(coloring)):
             return False
         if coloring[u] == coloring[v] :
             return False

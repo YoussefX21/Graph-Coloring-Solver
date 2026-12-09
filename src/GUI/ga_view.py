@@ -1,9 +1,10 @@
 import tkinter as tk
-from math import cos, pi, sin
+import networkx as nx
 from tkinter import messagebox, ttk
 
 from colorsys import hsv_to_rgb
-from src.algorithms.genetic_algorithm import solve_fixed_k
+from src.algorithms.genetic_algorithm import solve_fixed_k , solve_minimum_colors
+
 
 
 class GAView(ttk.Frame):
@@ -22,6 +23,12 @@ class GAView(ttk.Frame):
 
         controls = ttk.Frame(self, padding=(0, 0, 16, 0))
         controls.grid(row=0, column=0, sticky="ns")
+        self.max_generations = tk.StringVar(value="100")
+
+        ttk.Label(controls, text="Generation limit").pack(
+            anchor="w", pady=(12, 0)
+        )
+        ttk.Entry(controls, textvariable=self.max_generations).pack(fill="x")
 
         ttk.Label(controls, text="Graph settings").pack(anchor="w")
         ttk.Label(controls, text="Vertex count").pack(anchor="w", pady=(12, 0))
@@ -49,6 +56,18 @@ class GAView(ttk.Frame):
         )
         self.k_input = ttk.Entry(controls, textvariable=self.k)
         self.k_input.pack(fill="x")
+        self.population_size = tk.StringVar(value="40")
+        self.mutation_rate = tk.StringVar(value="0.1")
+
+        ttk.Label(controls, text="Population size").pack(
+            anchor="w", pady=(12, 0)
+        )
+        ttk.Entry(controls, textvariable=self.population_size).pack(fill="x")
+
+        ttk.Label(controls, text="Mutation rate (0 to 1)").pack(
+            anchor="w", pady=(12, 0)
+        )
+        ttk.Entry(controls, textvariable=self.mutation_rate).pack(fill="x")
 
         ttk.Button(controls, text="Preview graph", command=self.preview_graph).pack(
             fill="x", pady=(16, 0)
@@ -57,8 +76,7 @@ class GAView(ttk.Frame):
             fill="x", pady=(6, 0)
         )
 
-        self.canvas = tk.Canvas(self, background="#111827", highlightthickness=0)
-        self.canvas.grid(row=0, column=1, sticky="nsew")
+        self.after_canvas.grid(row=1, column=1, sticky="nsew", padx=(4, 0))
         ttk.Label(self, textvariable=self.status).grid(
             row=1, column=1, sticky="w", pady=(10, 0)
         )
@@ -110,46 +128,57 @@ class GAView(ttk.Frame):
 
     def run_ga(self):
         
-        if self.mode.get() != "Fixed colours":
-            self.status.set("Choose Fixed colours. Minimum mode is pending.")
-            return
-
         try:
             vertex_count, edges = self.read_graph()
-            k = int(self.k.get())
-            result = solve_fixed_k(vertex_count, edges, k, seed=42)
+            population_size = int(self.population_size.get())
+            mutation_rate = float(self.mutation_rate.get())
+            max_generations = int(self.max_generations.get())
+            if max_generations < 0:
+                raise ValueError("Generation limit must be zero or higher.")
+
+            if self.mode.get() == "Fixed colours":
+                k = int(self.k.get())
+                result = solve_fixed_k(
+                    vertex_count,
+                    edges,
+                    k,
+                    population_size=population_size,
+                    max_generations=max_generations,
+                    mutation_rate=mutation_rate,
+                    seed=42,
+                )
+            else:
+                result = solve_minimum_colors(
+                    vertex_count,
+                    edges,
+                    population_size=population_size,
+                    max_generations=max_generations,
+                    mutation_rate=mutation_rate,
+                    seed=42,
+                )
         except ValueError as error:
             messagebox.showerror("Invalid input", str(error), parent=self)
             return
 
+        outcomes = {
+            "solved": "Valid colouring",
+            "generation_limit": "No valid colouring found within the generation limit",
+            "proven_minimum": "Proven minimum",
+            "best_found": "Best found",
+        }
         self.draw_graph(vertex_count, edges, result["coloring"])
-        if result["conflicts"] == 0:
-            outcome = "Valid colouring"
-        else:
-            outcome = "No valid colouring found within the generation limit"
-
         self.status.set(
-            f"{outcome}\n"
+            f"{outcomes[result['status']]}\n"
             f"{result['colors_used']} colours · {result['conflicts']} conflicts · "
-            f"{result['generations']} generations"
+            f"{result['generations']} generations · {result['runtime_seconds']:.3f} s"
         )
 
     def draw_graph(self, vertex_count, edges, colouring):
         
-        self.canvas.delete("all")
-        width = self.canvas.winfo_width()
-        height = self.canvas.winfo_height()
-        radius = max(0, min(width, height) / 2 - 38)
-        positions = []
-
-        for vertex in range(vertex_count):
-            angle = 2 * pi * vertex / vertex_count - pi / 2
-            x = width / 2 + radius * cos(angle)
-            y = height / 2 + radius * sin(angle)
-            positions.append((x, y))
-
-        for u, v in edges:
-            self.canvas.create_line(*positions[u], *positions[v], fill="#64748b", width=2)
+        graph = nx.Graph()
+        graph.add_nodes_from(range(vertex_count))
+        graph.add_edges_from(edges)
+        layout = nx.spring_layout(graph, seed=42)
 
         palette = {}
         if colouring is not None:
@@ -159,13 +188,35 @@ class GAView(ttk.Frame):
                 palette[colour] = "#" + "".join(
                     f"{round(channel * 255):02x}" for channel in rgb
                 )
-        for vertex, (x, y) in enumerate(positions):
-            fill = "#cbd5e1" if colouring is None else palette[colouring[vertex]]
-            self.canvas.create_oval(
-                x - 17, y - 17, x + 17, y + 17, fill=fill, outline=""
-            )
-            self.canvas.create_text(x, y, text=str(vertex), fill="#111827")
 
+        for canvas, result in (
+            (self.before_canvas, None),
+            (self.after_canvas, colouring),
+        ):
+            canvas.delete("all")
+            width = canvas.winfo_width()
+            height = canvas.winfo_height()
+            scale = max(0, min(width, height) / 2 - 28)
+            positions = {
+                vertex: (width / 2 + x * scale, height / 2 - y * scale)
+                for vertex, (x, y) in layout.items()
+            }
+
+            for u, v in edges:
+                conflict = result is not None and result[u] == result[v]
+                edge_colour = "#F87171" if conflict else "#64748B"
+                canvas.create_line(
+                    *positions[u], *positions[v], fill=edge_colour, width=2
+                )
+
+            for vertex, (x, y) in positions.items():
+                fill = "#64748B" if result is None else palette[result[vertex]]
+                text_colour = "white" if result is None else "#0F172A"
+                canvas.create_oval(
+                    x - 16, y - 16, x + 16, y + 16,
+                    fill=fill, outline="#CBD5E1", width=2,
+                )
+                canvas.create_text(x, y, text=str(vertex), fill=text_colour)
 
 def main():
     
