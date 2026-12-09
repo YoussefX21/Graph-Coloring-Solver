@@ -12,7 +12,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 ALGORITHMS = (
     ("Genetic Algorithm", "src.GUI.ga_view"),
-    ("Memetic Algorithm", "src.GUI.ma_view"),
+    ("Memetic Algorithm", "src.GUI.MA_GUI"),
     ("Backtracking", "src.backtracking_gui"),
 )
 
