@@ -1,0 +1,1665 @@
+{
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "k": 3,
+  "settings": {
+    "population_size": 40,
+    "max_generations": 100,
+    "tournament_size": 3,
+    "crossover_rate": 0.8,
+    "mutation_rate": 0.1,
+    "local_steps": 10,
+    "elite_count": 1
+  },
+  "instances": [
+    {
+      "vertices": 12,
+      "graph_seed": 12,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "runtime_seconds": 0.003360499998962041,
+          "peak_python_bytes": 8944,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 1,
+          "runtime_seconds": 0.0040996999996423256,
+          "peak_python_bytes": 8944,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 2,
+          "runtime_seconds": 0.004081499999301741,
+          "peak_python_bytes": 8944,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 3,
+          "runtime_seconds": 0.004729700001917081,
+          "peak_python_bytes": 8944,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 4,
+          "runtime_seconds": 0.004047200000059092,
+          "peak_python_bytes": 8944,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 5,
+          "runtime_seconds": 0.0037585999998555053,
+          "peak_python_bytes": 8944,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 6,
+          "runtime_seconds": 0.002591199998278171,
+          "peak_python_bytes": 8944,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 7,
+          "runtime_seconds": 0.003908899998350535,
+          "peak_python_bytes": 8944,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 8,
+          "runtime_seconds": 0.0034884000015154015,
+          "peak_python_bytes": 8944,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 9,
+          "runtime_seconds": 0.002843300000677118,
+          "peak_python_bytes": 8944,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        }
+      ],
+      "success_rate": 1,
+      "statistics": {
+        "runtime_seconds": {
+          "mean": 0.0036908999998559013,
+          "median": 0.00383374999910302,
+          "standard_deviation": 0.0006373368623646783,
+          "min": 0.002591199998278171,
+          "max": 0.004729700001917081
+        },
+        "peak_python_bytes": {
+          "mean": 8944,
+          "median": 8944.0,
+          "standard_deviation": 0.0,
+          "min": 8944,
+          "max": 8944
+        },
+        "conflicts": {
+          "mean": 0,
+          "median": 0.0,
+          "standard_deviation": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "colors_used": {
+          "mean": 3,
+          "median": 3.0,
+          "standard_deviation": 0.0,
+          "min": 3,
+          "max": 3
+        },
+        "generations": {
+          "mean": 0,
+          "median": 0.0,
+          "standard_deviation": 0.0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "vertices": 24,
+      "graph_seed": 24,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          19
+        ],
+        [
+          0,
+          23
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          1,
+          21
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          20
+        ],
+        [
+          3,
+          23
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          4,
+          23
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          20
+        ],
+        [
+          6,
+          22
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          7,
+          21
+        ],
+        [
+          7,
+          23
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          8,
+          19
+        ],
+        [
+          8,
+          21
+        ],
+        [
+          8,
+          22
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          9,
+          22
+        ],
+        [
+          9,
+          23
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          10,
+          20
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          11,
+          19
+        ],
+        [
+          11,
+          21
+        ],
+        [
+          11,
+          22
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          12,
+          19
+        ],
+        [
+          12,
+          22
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          13,
+          18
+        ],
+        [
+          13,
+          20
+        ],
+        [
+          13,
+          21
+        ],
+        [
+          13,
+          23
+        ],
+        [
+          14,
+          19
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          15,
+          23
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          16,
+          18
+        ],
+        [
+          16,
+          23
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          19,
+          23
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          22,
+          23
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "runtime_seconds": 0.015311600000131875,
+          "peak_python_bytes": 15160,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 1,
+          "runtime_seconds": 0.013565199998993194,
+          "peak_python_bytes": 15160,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 2,
+          "runtime_seconds": 0.01764800000091782,
+          "peak_python_bytes": 26608,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        },
+        {
+          "seed": 3,
+          "runtime_seconds": 0.015768299999763258,
+          "peak_python_bytes": 15160,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 4,
+          "runtime_seconds": 0.016736800000217045,
+          "peak_python_bytes": 15160,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 5,
+          "runtime_seconds": 0.02398419999735779,
+          "peak_python_bytes": 26608,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        },
+        {
+          "seed": 6,
+          "runtime_seconds": 0.020071099999768194,
+          "peak_python_bytes": 15160,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        },
+        {
+          "seed": 7,
+          "runtime_seconds": 0.022110699999757344,
+          "peak_python_bytes": 26608,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        },
+        {
+          "seed": 8,
+          "runtime_seconds": 0.030383499997697072,
+          "peak_python_bytes": 26608,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        },
+        {
+          "seed": 9,
+          "runtime_seconds": 0.01696069999889005,
+          "peak_python_bytes": 15160,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 0,
+          "success": true
+        }
+      ],
+      "success_rate": 1,
+      "statistics": {
+        "runtime_seconds": {
+          "mean": 0.019254009999349363,
+          "median": 0.017304349999903934,
+          "standard_deviation": 0.005047538167200296,
+          "min": 0.013565199998993194,
+          "max": 0.030383499997697072
+        },
+        "peak_python_bytes": {
+          "mean": 19739.2,
+          "median": 15160.0,
+          "standard_deviation": 5911.721779651001,
+          "min": 15160,
+          "max": 26608
+        },
+        "conflicts": {
+          "mean": 0,
+          "median": 0.0,
+          "standard_deviation": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "colors_used": {
+          "mean": 3,
+          "median": 3.0,
+          "standard_deviation": 0.0,
+          "min": 3,
+          "max": 3
+        },
+        "generations": {
+          "mean": 0.4,
+          "median": 0.0,
+          "standard_deviation": 0.5163977794943223,
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    {
+      "vertices": 36,
+      "graph_seed": 36,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          29
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          1,
+          29
+        ],
+        [
+          1,
+          33
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          2,
+          24
+        ],
+        [
+          2,
+          27
+        ],
+        [
+          2,
+          30
+        ],
+        [
+          2,
+          31
+        ],
+        [
+          2,
+          33
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          17
+        ],
+        [
+          3,
+          20
+        ],
+        [
+          3,
+          23
+        ],
+        [
+          3,
+          25
+        ],
+        [
+          3,
+          26
+        ],
+        [
+          3,
+          31
+        ],
+        [
+          3,
+          34
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          23
+        ],
+        [
+          4,
+          24
+        ],
+        [
+          4,
+          26
+        ],
+        [
+          4,
+          29
+        ],
+        [
+          4,
+          30
+        ],
+        [
+          4,
+          33
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          5,
+          27
+        ],
+        [
+          5,
+          31
+        ],
+        [
+          5,
+          34
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          22
+        ],
+        [
+          6,
+          23
+        ],
+        [
+          6,
+          25
+        ],
+        [
+          6,
+          26
+        ],
+        [
+          6,
+          28
+        ],
+        [
+          6,
+          35
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          21
+        ],
+        [
+          7,
+          27
+        ],
+        [
+          7,
+          29
+        ],
+        [
+          7,
+          33
+        ],
+        [
+          7,
+          35
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          8,
+          22
+        ],
+        [
+          8,
+          24
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          8,
+          27
+        ],
+        [
+          8,
+          28
+        ],
+        [
+          8,
+          34
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          19
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          9,
+          23
+        ],
+        [
+          9,
+          28
+        ],
+        [
+          9,
+          34
+        ],
+        [
+          9,
+          35
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          10,
+          18
+        ],
+        [
+          10,
+          21
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          10,
+          30
+        ],
+        [
+          10,
+          32
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          11,
+          18
+        ],
+        [
+          11,
+          21
+        ],
+        [
+          11,
+          24
+        ],
+        [
+          11,
+          28
+        ],
+        [
+          11,
+          30
+        ],
+        [
+          11,
+          31
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          12,
+          20
+        ],
+        [
+          12,
+          25
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          12,
+          32
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          13,
+          21
+        ],
+        [
+          13,
+          23
+        ],
+        [
+          13,
+          26
+        ],
+        [
+          13,
+          27
+        ],
+        [
+          13,
+          33
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          14,
+          19
+        ],
+        [
+          14,
+          21
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          14,
+          33
+        ],
+        [
+          14,
+          34
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          15,
+          22
+        ],
+        [
+          15,
+          23
+        ],
+        [
+          15,
+          26
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          16,
+          29
+        ],
+        [
+          16,
+          32
+        ],
+        [
+          16,
+          33
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          17,
+          22
+        ],
+        [
+          17,
+          24
+        ],
+        [
+          17,
+          27
+        ],
+        [
+          17,
+          30
+        ],
+        [
+          17,
+          31
+        ],
+        [
+          18,
+          32
+        ],
+        [
+          18,
+          35
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          19,
+          32
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          20,
+          30
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          21,
+          31
+        ],
+        [
+          21,
+          32
+        ],
+        [
+          21,
+          34
+        ],
+        [
+          21,
+          35
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          22,
+          32
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          23,
+          27
+        ],
+        [
+          23,
+          30
+        ],
+        [
+          23,
+          31
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          24,
+          32
+        ],
+        [
+          24,
+          34
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          25,
+          29
+        ],
+        [
+          25,
+          33
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          26,
+          31
+        ],
+        [
+          26,
+          34
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          28,
+          33
+        ],
+        [
+          28,
+          35
+        ],
+        [
+          29,
+          34
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          30,
+          35
+        ],
+        [
+          31,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          33,
+          35
+        ],
+        [
+          34,
+          35
+        ]
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "runtime_seconds": 0.06127480000213836,
+          "peak_python_bytes": 38632,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        },
+        {
+          "seed": 1,
+          "runtime_seconds": 0.05714000000079977,
+          "peak_python_bytes": 38632,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        },
+        {
+          "seed": 2,
+          "runtime_seconds": 0.06631190000189235,
+          "peak_python_bytes": 38632,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        },
+        {
+          "seed": 3,
+          "runtime_seconds": 0.05550560000119731,
+          "peak_python_bytes": 38632,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        },
+        {
+          "seed": 4,
+          "runtime_seconds": 0.06288629999835393,
+          "peak_python_bytes": 38632,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        },
+        {
+          "seed": 5,
+          "runtime_seconds": 0.05765360000077635,
+          "peak_python_bytes": 38632,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        },
+        {
+          "seed": 6,
+          "runtime_seconds": 0.04425890000129584,
+          "peak_python_bytes": 38632,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        },
+        {
+          "seed": 7,
+          "runtime_seconds": 0.03885690000242903,
+          "peak_python_bytes": 38632,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        },
+        {
+          "seed": 8,
+          "runtime_seconds": 0.041933599997719284,
+          "peak_python_bytes": 38632,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        },
+        {
+          "seed": 9,
+          "runtime_seconds": 0.0294499999981781,
+          "peak_python_bytes": 38632,
+          "conflicts": 0,
+          "colors_used": 3,
+          "generations": 1,
+          "success": true
+        }
+      ],
+      "success_rate": 1,
+      "statistics": {
+        "runtime_seconds": {
+          "mean": 0.05152716000047804,
+          "median": 0.05632280000099854,
+          "standard_deviation": 0.01211198115694667,
+          "min": 0.0294499999981781,
+          "max": 0.06631190000189235
+        },
+        "peak_python_bytes": {
+          "mean": 38632,
+          "median": 38632.0,
+          "standard_deviation": 0.0,
+          "min": 38632,
+          "max": 38632
+        },
+        "conflicts": {
+          "mean": 0,
+          "median": 0.0,
+          "standard_deviation": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "colors_used": {
+          "mean": 3,
+          "median": 3.0,
+          "standard_deviation": 0.0,
+          "min": 3,
+          "max": 3
+        },
+        "generations": {
+          "mean": 1,
+          "median": 1.0,
+          "standard_deviation": 0.0,
+          "min": 1,
+          "max": 1
+        }
+      }
+    }
+  ]
+}
