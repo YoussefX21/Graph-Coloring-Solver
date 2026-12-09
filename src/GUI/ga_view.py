@@ -6,16 +6,28 @@ from colorsys import hsv_to_rgb
 from src.algorithms.genetic_algorithm import solve_fixed_k , solve_minimum_colors
 
 
+GRAPH_PRESETS = {
+    "Path (4 vertices)": (4, "0 1\n1 2\n2 3"),
+    "Triangle (K3)": (3, "0 1\n1 2\n2 0"),
+    "Pentagon (C5)": (5, "0 1\n1 2\n2 3\n3 4\n4 0"),
+    "Complete graph (K4)": (4, "0 1\n0 2\n0 3\n1 2\n1 3\n2 3"),
+    "Bipartite graph (K3,3)": (6, "0 3\n0 4\n0 5\n1 3\n1 4\n1 5\n2 3\n2 4\n2 5"),
+}
+
+
 
 class GAView(ttk.Frame):
     
 
     def __init__(self, parent):
-        
         super().__init__(parent, padding=16)
+
         self.vertex_count = tk.StringVar(value="4")
         self.mode = tk.StringVar(value="Fixed colours")
         self.k = tk.StringVar(value="2")
+        self.max_generations = tk.StringVar(value="100")
+        self.population_size = tk.StringVar(value="40")
+        self.mutation_rate = tk.StringVar(value="0.1")
         self.status = tk.StringVar()
 
         self.columnconfigure(1, weight=1)
@@ -23,16 +35,27 @@ class GAView(ttk.Frame):
 
         controls = ttk.Frame(self, padding=(0, 0, 16, 0))
         controls.grid(row=0, column=0, sticky="ns")
-        self.max_generations = tk.StringVar(value="100")
-
-        ttk.Label(controls, text="Generation limit").pack(
-            anchor="w", pady=(12, 0)
-        )
-        ttk.Entry(controls, textvariable=self.max_generations).pack(fill="x")
 
         ttk.Label(controls, text="Graph settings").pack(anchor="w")
-        ttk.Label(controls, text="Vertex count").pack(anchor="w", pady=(12, 0))
-        ttk.Entry(controls, textvariable=self.vertex_count, width=24).pack(fill="x")
+
+        ttk.Label(controls, text="Example graph").pack(
+            anchor="w", pady=(12, 0)
+        )
+        preset_menu = ttk.Combobox(
+            controls,
+            values=tuple(GRAPH_PRESETS),
+            state="readonly",
+        )
+        preset_menu.set("Path (4 vertices)")
+        preset_menu.pack(fill="x")
+        preset_menu.bind("<<ComboboxSelected>>", self.load_preset)
+
+        ttk.Label(controls, text="Vertex count").pack(
+            anchor="w", pady=(12, 0)
+        )
+        ttk.Entry(controls, textvariable=self.vertex_count, width=24).pack(
+            fill="x"
+        )
 
         ttk.Label(controls, text="Edges, one pair per line").pack(
             anchor="w", pady=(12, 0)
@@ -41,7 +64,9 @@ class GAView(ttk.Frame):
         self.edges_input.pack(fill="x")
         self.edges_input.insert("1.0", "0 1\n1 2\n2 3")
 
-        ttk.Label(controls, text="Colour mode").pack(anchor="w", pady=(12, 0))
+        ttk.Label(controls, text="Colour mode").pack(
+            anchor="w", pady=(12, 0)
+        )
         mode_input = ttk.Combobox(
             controls,
             textvariable=self.mode,
@@ -51,13 +76,18 @@ class GAView(ttk.Frame):
         mode_input.pack(fill="x")
         mode_input.bind("<<ComboboxSelected>>", self.update_mode)
 
-        ttk.Label(controls, text="Number of colours (k)").pack(
+        ttk.Label(controls, text="Maximum colors allowed (k)").pack(
             anchor="w", pady=(12, 0)
         )
+
+       
         self.k_input = ttk.Entry(controls, textvariable=self.k)
         self.k_input.pack(fill="x")
-        self.population_size = tk.StringVar(value="40")
-        self.mutation_rate = tk.StringVar(value="0.1")
+
+        ttk.Label(controls, text="Generation limit").pack(
+            anchor="w", pady=(12, 0)
+        )
+        ttk.Entry(controls, textvariable=self.max_generations).pack(fill="x")
 
         ttk.Label(controls, text="Population size").pack(
             anchor="w", pady=(12, 0)
@@ -76,11 +106,44 @@ class GAView(ttk.Frame):
             fill="x", pady=(6, 0)
         )
 
+        graphs = ttk.LabelFrame(self, text="Graph visualization", padding=8)
+        graphs.grid(row=0, column=1, sticky="nsew")
+        graphs.columnconfigure(0, weight=1, uniform="graph")
+        graphs.columnconfigure(1, weight=1, uniform="graph")
+        graphs.rowconfigure(1, weight=1)
+
+        ttk.Label(graphs, text="Before Colouring").grid(row=0, column=0)
+        ttk.Label(graphs, text="After Colouring").grid(row=0, column=1)
+
+        self.before_canvas = tk.Canvas(
+            graphs, width=280, height=280,
+            background="#151F31", highlightthickness=0,
+        )
+        self.after_canvas = tk.Canvas(
+            graphs, width=280, height=280,
+            background="#151F31", highlightthickness=0,
+        )
+        self.before_canvas.grid(row=1, column=0, sticky="nsew", padx=(0, 4))
         self.after_canvas.grid(row=1, column=1, sticky="nsew", padx=(4, 0))
+
         ttk.Label(self, textvariable=self.status).grid(
             row=1, column=1, sticky="w", pady=(10, 0)
         )
+
         self.after_idle(self.preview_graph)
+
+
+    def load_preset(self, event):
+   
+        vertex_count, edge_text = GRAPH_PRESETS[event.widget.get()]
+
+        self.vertex_count.set(str(vertex_count))
+        self.edges_input.delete("1.0", "end")
+        self.edges_input.insert("1.0", edge_text)
+
+        self.preview_graph()
+
+
 
     def update_mode(self, _event):
         
@@ -166,10 +229,15 @@ class GAView(ttk.Frame):
             "proven_minimum": "Proven minimum",
             "best_found": "Best found",
         }
+        if self.mode.get() == "Fixed colours":
+            colour_summary = f"Limit: {k} · Used: {result['colors_used']}"
+        else:
+            colour_summary = f"Colours used: {result['colors_used']}"
+
         self.draw_graph(vertex_count, edges, result["coloring"])
         self.status.set(
             f"{outcomes[result['status']]}\n"
-            f"{result['colors_used']} colours · {result['conflicts']} conflicts · "
+            f"{colour_summary} · {result['conflicts']} conflicts · "
             f"{result['generations']} generations · {result['runtime_seconds']:.3f} s"
         )
 
