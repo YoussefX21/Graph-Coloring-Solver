@@ -92,6 +92,7 @@ def solve_fixed_k(
                 "generations": generation,
                 "runtime_seconds": perf_counter() - start,
                 "status": "solved" if conflicts == 0 else "generation_limit",
+                "fitness_history": fitness_history,
             }
 
        
@@ -168,11 +169,10 @@ def solve_minimum_colors(
         colors_used = trial["colors_used"]
 
     return {
-        "coloring": best.copy(),
-        "conflicts": conflicts,
-        "colors_used": len(set(best)),
-        "generations": generation,
-        "runtime_seconds": perf_counter() - start,
-        "status": "solved" if conflicts == 0 else "generation_limit",
-        "fitness_history": fitness_history,
+    "coloring": best_coloring,
+    "colors_used": colors_used,
+    "conflicts": 0,
+    "generations": total_generations,
+    "runtime_seconds": perf_counter() - start,
+    "status": "proven_minimum" if colors_used == lower_bound else "best_found",
     }
