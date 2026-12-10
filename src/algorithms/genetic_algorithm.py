@@ -69,11 +69,20 @@ def solve_fixed_k(
     rng = Random(seed)
     population = create_population(population_size, num_vertices, k, rng)
 
+    fitness_history = [] 
+
     for generation in range(max_generations + 1):
         scores = [count_conflicts(candidate, edges) for candidate in population]
         best_index = min(range(len(population)), key=scores.__getitem__)
         best = population[best_index]
         conflicts = scores[best_index]
+
+        fitness_history.append({
+            "k": k,
+            "generation": generation,
+            "best": conflicts,
+            "average": sum(scores) / population_size
+        })
 
         if conflicts == 0 or generation == max_generations:
             return {
@@ -159,10 +168,11 @@ def solve_minimum_colors(
         colors_used = trial["colors_used"]
 
     return {
-        "coloring": best_coloring,
-        "colors_used": colors_used,
-        "conflicts": 0,
-        "generations": total_generations,
+        "coloring": best.copy(),
+        "conflicts": conflicts,
+        "colors_used": len(set(best)),
+        "generations": generation,
         "runtime_seconds": perf_counter() - start,
-        "status": "proven_minimum" if colors_used == lower_bound else "best_found",
+        "status": "solved" if conflicts == 0 else "generation_limit",
+        "fitness_history": fitness_history,
     }

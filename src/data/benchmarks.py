@@ -10,8 +10,10 @@ def make_instances():
     graphs = []
 
     for n in SIZES : 
-        cycle = sorted({tuple(sorted(v,(v+1) % n))
-            for v in range(n)})
+        cycle = sorted({
+            tuple(sorted((v, (v + 1) % n)))
+            for v in range(n)
+        })
 
         complete = list(combinations(range(n) , 2))
 
