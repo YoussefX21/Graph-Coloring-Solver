@@ -1,4 +1,4 @@
-#Youssef 251551
+
 def get_num_vertices(vertices):
     return len(vertices)
 
