@@ -1,0 +1,13 @@
+{
+    "population_size": 40,
+    "max_generations_per_attempt": 100,
+    "mutation_rate": 0.1,
+    "crossover_rate": 0.8,
+    "tournament_size": 3,
+    "elite_count": 1,
+    "local_steps": 10,
+    "backtracking_time_limit_seconds": 2.0,
+    "repetitions": 10,
+    "memory_samples_per_setting": 1,
+    "total_runs": 720
+}
